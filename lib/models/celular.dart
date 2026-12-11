@@ -24,8 +24,28 @@ class Celular {
 
   String get nomeCliente => cliente?.nome ?? 'Cliente não informado';
 
-  bool imeiValido() {
-    return imei.trim().isNotEmpty;
+  bool imeiValido() => imei.trim().isNotEmpty;
+
+  Map<String, dynamic> toMap() {
+    return {
+      'idCelular': _idCelular,
+      'marca': marca,
+      'modelo': modelo,
+      'imei': imei,
+      'numeroSerie': numeroSerie,
+      'estadoConservacao': estadoConservacao,
+    };
+  }
+
+  factory Celular.fromMap(Map<String, dynamic> map) {
+    return Celular(
+      idCelular: map['idCelular'],
+      marca: map['marca'],
+      modelo: map['modelo'],
+      imei: map['imei'],
+      numeroSerie: map['numeroSerie'],
+      estadoConservacao: map['estadoConservacao'],
+    );
   }
 
   @override
